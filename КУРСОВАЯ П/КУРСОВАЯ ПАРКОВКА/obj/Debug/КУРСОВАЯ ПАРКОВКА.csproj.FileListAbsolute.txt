@@ -1,0 +1,45 @@
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe.config
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.pdb
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.AssemblyReference.cache
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.ResolveComReference.cache
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form1.resources
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Properties.Resources.resources
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.GenerateResource.cache
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\ADMIN\OneDrive\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.pdb
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe.config
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.pdb
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.AssemblyReference.cache
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.ResolveComReference.cache
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form1.resources
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Properties.Resources.resources
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.GenerateResource.cache
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.CoreCompileInputs.cache
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.pdb
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form2.resources
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form3.resources
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КВИТАНЦИЯШАБЛОН.docx
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Автостоянки.xlsx
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Владельцы.xlsx
+C:\Users\tagur\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Кладовщики.xlsx
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Автостоянки.xlsx
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Кладовщики.xlsx
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КВИТАНЦИЯШАБЛОН.docx
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\bin\Debug\Файлы\Владельцы.xlsx
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe.config
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\bin\Debug\КУРСОВАЯ ПАРКОВКА.pdb
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.AssemblyReference.cache
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.ResolveComReference.cache
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form1.resources
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form2.resources
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Form3.resources
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ_ПАРКОВКА.Properties.Resources.resources
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.GenerateResource.cache
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.exe
+C:\Users\ADMIN\OneDrive\Документы\КУРСОВАЯ ПАРКОВКА\КУРСОВАЯ ПАРКОВКА\obj\Debug\КУРСОВАЯ ПАРКОВКА.pdb
