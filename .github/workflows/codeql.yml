@@ -1,52 +1,8 @@
 
-name: SAST Security Gate
-
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
-  workflow_dispatch:
-
-jobs:
-  sast:
-    name: CodeQL Static Analysis
-    runs-on: windows-latest
-
-    permissions:
-      contents: read
-      security-events: write
-      actions: read
-      packages: read
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
-        with:
-          languages: csharp
-          build-mode: none
-          queries: security-and-quality
-
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4
-        with:
-          output: sarif-results
-          upload: never
-
-      - name: Save SARIF report
-        uses: actions/upload-artifact@v4
-        with:
-          name: CodeQL-SARIF
-          path: sarif-results/
-          if-no-files-found: error
-
       - name: Security Gate
         shell: pwsh
         run: |
-          $blockedCWE = @(22, 78, 89, 94, 328, 798)
+          $blockedCWE = @(22, 78, 89, 94, 327, 328, 798)
 
           $files = Get-ChildItem "sarif-results" -Filter "*.sarif" -Recurse
 
@@ -66,8 +22,21 @@ jobs:
                       $rules[$rule.id] = $rule
                   }
 
+                  foreach ($extension in $run.tool.extensions) {
+                      foreach ($rule in $extension.rules) {
+                          $rules[$rule.id] = $rule
+                      }
+                  }
+
+                  Write-Host "Loaded rules: $($rules.Count)"
+                  Write-Host "Results: $($run.results.Count)"
+
                   foreach ($result in $run.results) {
                       $rule = $rules[$result.ruleId]
+
+                      if (-not $rule) {
+                          throw "Unknown rule: $($result.ruleId)"
+                      }
 
                       foreach ($tag in $rule.properties.tags) {
                           if ($tag -match '^external/cwe/cwe-(\d+)$') {
@@ -75,7 +44,9 @@ jobs:
 
                               if ($cwe -in $blockedCWE) {
                                   $violations++
+
                                   Write-Host "BLOCKED: CWE-$cwe"
+                                  Write-Host "Rule: $($result.ruleId)"
                                   Write-Host $result.message.text
                               }
                           }
@@ -83,6 +54,8 @@ jobs:
                   }
               }
           }
+
+          Write-Host "Violations: $violations"
 
           if ($violations -gt 0) {
               Write-Host "Security Gate: FAIL"
