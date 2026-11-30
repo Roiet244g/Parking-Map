@@ -1,0 +1,93 @@
+
+name: SAST Security Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  sast:
+    name: CodeQL Static Analysis
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+      packages: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: none
+          queries: security-and-quality
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          output: sarif-results
+          upload: never
+
+      - name: Save SARIF report
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodeQL-SARIF
+          path: sarif-results/
+          if-no-files-found: error
+
+      - name: Security Gate
+        shell: pwsh
+        run: |
+          $blockedCWE = @(22, 78, 89, 94, 328, 798)
+
+          $files = Get-ChildItem "sarif-results" -Filter "*.sarif" -Recurse
+
+          if (-not $files) {
+              throw "SARIF report not found"
+          }
+
+          $violations = 0
+
+          foreach ($file in $files) {
+              $sarif = Get-Content $file.FullName -Raw | ConvertFrom-Json
+
+              foreach ($run in $sarif.runs) {
+                  $rules = @{}
+
+                  foreach ($rule in $run.tool.driver.rules) {
+                      $rules[$rule.id] = $rule
+                  }
+
+                  foreach ($result in $run.results) {
+                      $rule = $rules[$result.ruleId]
+
+                      foreach ($tag in $rule.properties.tags) {
+                          if ($tag -match '^external/cwe/cwe-(\d+)$') {
+                              $cwe = [int]$Matches[1]
+
+                              if ($cwe -in $blockedCWE) {
+                                  $violations++
+                                  Write-Host "BLOCKED: CWE-$cwe"
+                                  Write-Host $result.message.text
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+
+          if ($violations -gt 0) {
+              Write-Host "Security Gate: FAIL"
+              exit 1
+          }
+
+          Write-Host "Security Gate: PASS"
+          exit 0
