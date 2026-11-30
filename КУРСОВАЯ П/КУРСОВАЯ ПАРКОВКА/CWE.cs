@@ -1,43 +1,33 @@
 ﻿
 using System;
-using System.Data.SqlClient;
 using System.Security.Cryptography;
-using System.Text;
 
 public class Class4
 {
-    // CWE-328: Weak hashing
-    public string HashPassword(string password)
+    // CWE-327: Weak encryption algorithm
+    public byte[] WeakEncryption(byte[] data)
     {
-        using (MD5 md5 = MD5.Create())
+        using (var des = new DESCryptoServiceProvider())
         {
-            byte[] data = Encoding.UTF8.GetBytes(password);
-            return Convert.ToBase64String(md5.ComputeHash(data));
+            using (var encryptor = des.CreateEncryptor())
+            {
+                return encryptor.TransformFinalBlock(
+                    data, 0, data.Length);
+            }
         }
     }
 
-    // CWE-798: Hard-coded credentials
-    public SqlConnection GetConnection()
+    // CWE-327: Insecure encryption mode
+    public byte[] InsecureMode(byte[] data)
     {
-        return new SqlConnection(
-            "Server=localhost;Database=TestDB;" +
-            "User ID=admin;Password=DemoPassword123;");
-    }
-
-    // CWE-89: SQL Injection
-    public void SearchUser()
-    {
-        string login = Console.ReadLine();
-
-        using (SqlConnection connection = GetConnection())
+        using (var aes = Aes.Create())
         {
-            string query = "SELECT * FROM users WHERE login = '"
-                           + login + "'";
+            aes.Mode = CipherMode.ECB;
 
-            using (SqlCommand command = new SqlCommand(query, connection))
+            using (var encryptor = aes.CreateEncryptor())
             {
-                connection.Open();
-                command.ExecuteReader();
+                return encryptor.TransformFinalBlock(
+                    data, 0, data.Length);
             }
         }
     }

@@ -46,8 +46,8 @@ jobs:
       - name: Security Gate
         shell: pwsh
         run: |
-          $blockedCWE = @(22, 78, 89, 94, 328, 798)
-
+          $ErrorActionPreference = "Stop"
+          $blockedCWE = @(22, 78, 89, 94, 327, 328, 798)
           $files = Get-ChildItem "sarif-results" -Filter "*.sarif" -Recurse
 
           if (-not $files) {
@@ -59,6 +59,10 @@ jobs:
           foreach ($file in $files) {
               $sarif = Get-Content $file.FullName -Raw | ConvertFrom-Json
 
+              if (-not $sarif.runs) {
+                  throw "Invalid SARIF report"
+              }
+
               foreach ($run in $sarif.runs) {
                   $rules = @{}
 
@@ -66,8 +70,25 @@ jobs:
                       $rules[$rule.id] = $rule
                   }
 
+                  foreach ($extension in $run.tool.extensions) {
+                      foreach ($rule in $extension.rules) {
+                          $rules[$rule.id] = $rule
+                      }
+                  }
+
+                  if ($rules.Count -eq 0) {
+                      throw "No diagnostic rules loaded"
+                  }
+
+                  Write-Host "Loaded rules: $($rules.Count)"
+                  Write-Host "Results: $($run.results.Count)"
+
                   foreach ($result in $run.results) {
                       $rule = $rules[$result.ruleId]
+
+                      if (-not $rule) {
+                          throw "Unknown rule: $($result.ruleId)"
+                      }
 
                       foreach ($tag in $rule.properties.tags) {
                           if ($tag -match '^external/cwe/cwe-(\d+)$') {
@@ -76,6 +97,7 @@ jobs:
                               if ($cwe -in $blockedCWE) {
                                   $violations++
                                   Write-Host "BLOCKED: CWE-$cwe"
+                                  Write-Host "Rule: $($result.ruleId)"
                                   Write-Host $result.message.text
                               }
                           }
@@ -83,6 +105,8 @@ jobs:
                   }
               }
           }
+
+          Write-Host "Violations: $violations"
 
           if ($violations -gt 0) {
               Write-Host "Security Gate: FAIL"
