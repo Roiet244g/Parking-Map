@@ -1,9 +1,53 @@
 
+name: SAST Security Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  sast:
+    name: CodeQL Static Analysis
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+      packages: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: none
+          queries: security-and-quality
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          output: sarif-results
+          upload: never
+
+      - name: Save SARIF report
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodeQL-SARIF
+          path: sarif-results/
+          if-no-files-found: error
+
       - name: Security Gate
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
           $blockedCWE = @(22, 78, 89, 94, 327, 328, 798)
-
           $files = Get-ChildItem "sarif-results" -Filter "*.sarif" -Recurse
 
           if (-not $files) {
@@ -14,6 +58,10 @@
 
           foreach ($file in $files) {
               $sarif = Get-Content $file.FullName -Raw | ConvertFrom-Json
+
+              if (-not $sarif.runs) {
+                  throw "Invalid SARIF report"
+              }
 
               foreach ($run in $sarif.runs) {
                   $rules = @{}
@@ -26,6 +74,10 @@
                       foreach ($rule in $extension.rules) {
                           $rules[$rule.id] = $rule
                       }
+                  }
+
+                  if ($rules.Count -eq 0) {
+                      throw "No diagnostic rules loaded"
                   }
 
                   Write-Host "Loaded rules: $($rules.Count)"
@@ -44,7 +96,6 @@
 
                               if ($cwe -in $blockedCWE) {
                                   $violations++
-
                                   Write-Host "BLOCKED: CWE-$cwe"
                                   Write-Host "Rule: $($result.ruleId)"
                                   Write-Host $result.message.text
