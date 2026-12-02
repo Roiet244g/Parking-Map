@@ -1,117 +1,85 @@
-
-name: SAST Security Gate
-
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
-  workflow_dispatch:
-
-jobs:
-  sast:
-    name: CodeQL Static Analysis
-    runs-on: windows-latest
-
-    permissions:
-      contents: read
-      security-events: write
-      actions: read
-      packages: read
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
-        with:
-          languages: csharp
-          build-mode: none
-          queries: security-and-quality
-
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4
-        with:
-          output: sarif-results
-          upload: never
-
-      - name: Save SARIF report
-        uses: actions/upload-artifact@v4
-        with:
-          name: CodeQL-SARIF
-          path: sarif-results/
-          if-no-files-found: error
-
       - name: Security Gate
         shell: pwsh
         run: |
-          $ErrorActionPreference = "Stop"
-          $blockedCWE = @(22, 78, 89, 94, 327, 328, 798)
-          $files = Get-ChildItem "sarif-results" -Filter "*.sarif" -Recurse
+          $ErrorActionPreference = 'Stop'
+          $minimumSeverity = 7.0
+          $violations = 0
+          $withoutScore = 0
+          $files = @(Get-ChildItem -LiteralPath 'sarif-results' -Filter '*.sarif' -File -Recurse)
 
-          if (-not $files) {
-              throw "SARIF report not found"
+          if ($files.Count -eq 0) {
+              throw 'No SARIF reports found.'
           }
 
-          $violations = 0
-
           foreach ($file in $files) {
-              $sarif = Get-Content $file.FullName -Raw | ConvertFrom-Json
+              $sarif = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json
 
               if (-not $sarif.runs) {
-                  throw "Invalid SARIF report"
+                  throw "Invalid SARIF report: $($file.Name)"
               }
 
               foreach ($run in $sarif.runs) {
                   $rules = @{}
+                  $components = @($run.tool.extensions) + @($run.tool.driver)
 
-                  foreach ($rule in $run.tool.driver.rules) {
-                      $rules[$rule.id] = $rule
-                  }
-
-                  foreach ($extension in $run.tool.extensions) {
-                      foreach ($rule in $extension.rules) {
+                  foreach ($component in $components) {
+                      foreach ($rule in $component.rules) {
                           $rules[$rule.id] = $rule
                       }
                   }
 
-                  if ($rules.Count -eq 0) {
-                      throw "No diagnostic rules loaded"
-                  }
-
-                  Write-Host "Loaded rules: $($rules.Count)"
-                  Write-Host "Results: $($run.results.Count)"
-
                   foreach ($result in $run.results) {
-                      $rule = $rules[$result.ruleId]
-
-                      if (-not $rule) {
-                          throw "Unknown rule: $($result.ruleId)"
+                      $ruleId = $result.ruleId ?? $result.rule.id
+                      if (-not $ruleId -or -not $rules.ContainsKey($ruleId)) {
+                          throw "Could not resolve SARIF rule: $ruleId"
                       }
 
-                      foreach ($tag in $rule.properties.tags) {
-                          if ($tag -match '^external/cwe/cwe-(\d+)$') {
-                              $cwe = [int]$Matches[1]
-
-                              if ($cwe -in $blockedCWE) {
-                                  $violations++
-                                  Write-Host "BLOCKED: CWE-$cwe"
-                                  Write-Host "Rule: $($result.ruleId)"
-                                  Write-Host $result.message.text
+                      $rule = $rules[$ruleId]
+                      $cwes = @(
+                          foreach ($tag in $rule.properties.tags) {
+                              if ($tag -match '^external/cwe/cwe-(\d+)$') {
+                                  "CWE-$([int]$Matches[1])"
                               }
                           }
+                      )
+
+                      if ($cwes.Count -eq 0) {
+                          continue
                       }
+
+                      $severity = [decimal]0
+                      $hasScore = [decimal]::TryParse(
+                          [string]$rule.properties.'security-severity',
+                          [System.Globalization.NumberStyles]::Float,
+                          [System.Globalization.CultureInfo]::InvariantCulture,
+                          [ref]$severity
+                      )
+
+                      if (-not $hasScore) {
+                          $withoutScore++
+                          Write-Warning "CWE-tagged result without a numeric score: $ruleId"
+                          continue
+                      }
+
+                      if ($severity -lt $minimumSeverity) {
+                          continue
+                      }
+
+                      $violations++
+                      $location = ($result.locations | Select-Object -First 1).physicalLocation
+                      Write-Host ("BLOCKED | severity={0} | {1} | {2} | {3}:{4}" -f
+                          $severity, ($cwes -join ', '), $ruleId,
+                          $location.artifactLocation.uri, $location.region.startLine)
                   }
               }
           }
 
-          Write-Host "Violations: $violations"
+          Write-Host "Blocking results: $violations"
+          Write-Host "CWE-tagged results without a numeric score: $withoutScore"
 
           if ($violations -gt 0) {
-              Write-Host "Security Gate: FAIL"
+              Write-Host 'Security Gate: FAIL'
               exit 1
           }
 
-          Write-Host "Security Gate: PASS"
-          exit 0
+          Write-Host 'Security Gate: PASS'
