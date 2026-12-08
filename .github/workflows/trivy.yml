@@ -1,0 +1,25 @@
+name: SCA - Trivy
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Trivy Security Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Scan NuGet dependencies
+        run: |
+          project_dir='КУРСОВАЯ П/КУРСОВАЯ ПАРКОВКА'
+          test -s "$project_dir/packages.config"
+
+          docker run --rm \
+            --mount "type=bind,source=${GITHUB_WORKSPACE},target=/repo,readonly" \
+            ghcr.io/aquasecurity/trivy:0.77.0 \
+            fs --scanners vuln --severity CRITICAL --exit-code 1 \
+            "/repo/$project_dir"
