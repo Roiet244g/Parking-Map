@@ -1,6 +1,19 @@
 name: SCA - Trivy
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      test_case:
+        description: "Что сканировать"
+        type: choice
+        default: project
+        options:
+          - project
+          - medium
+          - high
+          - critical
 
 permissions:
   contents: read
@@ -14,12 +27,29 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Scan NuGet dependencies
+        env:
+          TEST_CASE: ${{ inputs.test_case }}
         run: |
           project_dir='КУРСОВАЯ П/КУРСОВАЯ ПАРКОВКА'
-          test -s "$project_dir/packages.config"
+          scan_dir="$GITHUB_WORKSPACE/$project_dir"
+
+          case "${TEST_CASE:-project}" in
+            project) ;;
+            medium)   package_id=log4net; package_version=3.2.0 ;;
+            high)     package_id=Newtonsoft.Json; package_version=12.0.3 ;;
+            critical) package_id=System.Text.Encodings.Web; package_version=4.5.0 ;;
+            *) echo "Unknown scan mode: $TEST_CASE" >&2; exit 2 ;;
+          esac
+
+          if [[ "${TEST_CASE:-project}" != "project" ]]; then
+            scan_dir="$(mktemp -d)"
+            printf '<packages>\n  <package id="%s" version="%s" targetFramework="net48" />\n</packages>\n' \
+              "$package_id" "$package_version" > "$scan_dir/packages.config"
+          fi
+
+          test -s "$scan_dir/packages.config"
 
           docker run --rm \
-            --mount "type=bind,source=${GITHUB_WORKSPACE},target=/repo,readonly" \
+            --mount "type=bind,source=$scan_dir,target=/repo,readonly" \
             ghcr.io/aquasecurity/trivy:0.77.0 \
-            fs --scanners vuln --severity MEDIUM --exit-code 1 \
-            "/repo/$project_dir"
+            fs --scanners vuln --severity MEDIUM,HIGH,CRITICAL --exit-code 1 /repo
